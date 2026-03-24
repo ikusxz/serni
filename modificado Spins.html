@@ -1,0 +1,431 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: 'Lucida Sans Unicode', sans-serif;
+            margin: 0;
+            padding: 10px;
+            transform-origin: top left;
+        }
+        table {
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 7px;
+            border: 1px solid #999;
+            text-align: center;
+            cursor: pointer;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        #wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        #threeh, #hu {
+            background-color: white;
+            font-size: 12px;
+            overflow-x: auto;
+        }
+        #image {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            min-height: 465px;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #image img {
+            max-width: 100%;
+            height: auto;
+            display: none; /* Ocultas por defecto */
+        }
+        #image img:first-child {
+            display: block; /* Mostrar la primera como placeholder? No, mejor mantener ocultas */
+        }
+        /* Estilo para la celda seleccionada */
+        .selected {
+            background-color: #89cff0 !important;
+        }
+        .zoom-controls {
+            margin: 10px 0;
+            cursor: pointer;
+            user-select: none;
+        }
+        .zoom-controls span {
+            background: #eee;
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+    </style>
+    <title>Ranges</title>
+</head>
+<body>
+<div id="wrapper">
+    <div class="zoom-controls">
+        <span onclick="minus()">---</span>
+        <span onclick="plus()">+++</span>
+    </div>
+
+    <div id="threeh">
+        <h1>3H</h1>
+        <table border="1">
+            <thead>
+            <tr>
+                <th bgcolor="#5882FA">BTN</th>
+                <th bgcolor="#F781F3">SB vs BTN <br> MR</th>
+                <th bgcolor="#F781F3" style="font-size:11px">SB vs BTN <br> Limp</th>
+                <th bgcolor="#FF8000">BB vs BTN <br> MR</th>
+                <th bgcolor="#FF8000" style="font-size:11px">BB vs BTN <br> Limp</th>
+                <th bgcolor="#FF8000" style="font-size:11px">SQZ</th>
+                <th bgcolor="#58FA58">SB vs BB</th>
+                <th bgcolor="#FE2E2E">BB vs SB <br> MR</th>
+                <th bgcolor="#FE2E2E" style="font-size:11px">BB vs SB <br>Limp</th>
+            </tr>
+            </thead>
+            <tbody>
+		<tr>
+			<td onclick=loadImage('3W_BU_18BB','1')>18</td>
+			<td onclick=loadImage('3W_SBvsBU_MR_18BB','2')>18</td>
+			<td onclick=loadImage('3W_SBvsBU_L_18BB','2')>18</td>
+			<td onclick=loadImage('3W_BBvsBU_MR_18BB','2')>18</td>
+			<td onclick=loadImage('3W_BBvsBU_L_18BB','2')>18</td>
+			<td onclick=loadImage('3W_BBvs2_SQZ_18BB','2')>18</td>
+			<td onclick=loadImage('3W_SBvsBB_18BB','2')>18</td>
+			<td onclick=loadImage('3W_BBvsSB_MR_18BB','2')>18</td>
+			<td onclick=loadImage('3W_BBvsSB_L_18BB','2')>18</td>
+		</tr>
+		<tr>
+			<td onclick=loadImage('3W_BU_14-18BB','1')>14-18</td>
+			<td onclick=loadImage('3W_SBvsBU_MR_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_SBvsBU_L_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_BBvsBU_MR_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_BBvsBU_L_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_BBvs2_SQZ_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_SBvsBB_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_BBvsSB_MR_14-18BB','2')>14-18</td>
+			<td onclick=loadImage('3W_BBvsSB_L_14-18BB','2')>14-18</td>
+		</tr>
+		<tr>
+			<td onclick=loadImage('3W_BU_11-14BB','1')>11-14</td>
+			<td onclick=loadImage('3W_SBvsBU_MR_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_SBvsBU_L_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_BBvsBU_MR_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_BBvsBU_L_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_BBvs2_SQZ_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_SBvsBB_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_BBvsSB_MR_11-14BB','2')>11-14</td>
+			<td onclick=loadImage('3W_BBvsSB_L_11-14BB','2')>11-14</td>
+		</tr>
+		<tr>
+ 			<td onclick=loadImage('3W_BU_8-11BB','1')>8-11</td>
+			<td onclick=loadImage('3W_SBvsBU_MR_8-11BB','2')>8-11</td>
+			<td onclick=loadImage('3W_SBvsBU_L_8-11BB','2')>8-11</td>
+      <td onclick=loadImage('3W_BBvsBU_MR_8-11BB','2')>8-11</td>
+			<td onclick=loadImage('3W_BBvsBU_L_8-11BB','2')>8-11</td>
+			<td onclick=loadImage('3W_BBvs2_SQZ_8-11BB','')>8-11</td>
+			<td onclick=loadImage('3W_SBvsBB_8-11BB','2')>8-11</td>
+      <td onclick=loadImage('3W_BBvsSB_MR_8-11BB','1')>8-11</td>
+      <td onclick=loadImage('3W_BBvsSB_L_8-11BB','2')>8-11</td>
+		</tr>
+		<tr>
+			<td onclick=loadImage('3W_BU_6-8BB','',this)>6-8</td>
+			<td onclick=loadImage('3W_SBvsBU_MR_6-8BB','2',this)>6-8</td>
+			<td onclick=loadImage('3W_SBvsBU_L_6-8BB','1',this)>6-8</td>
+			<td onclick=loadImage('3W_BBvsBU_MR_6-8BB','2',this)>6-8</td>
+			<td onclick=loadImage('3W_BBvsBU_L_6-8BB','1',this)>6-8</td>
+			<td onclick=loadImage('','2')></td>
+			<td onclick=loadImage('3W_SBvsBB_6-8BB','1',this)>6-8</td>
+			<td onclick=loadImage('3W_BBvsSB_MR_6-8BB','2',this)>6-8</td>
+			<td onclick=loadImage('3W_BBvsSB_L_6-8BB','1',this)>6-8</td>
+		</tr>
+		<tr>
+			<td onclick=loadImage('3W_BU_25SBREG','1')>25 SB REG</td>
+			<td onclick=loadImage('3W_SBvsBU_OS','1')>vsBTN OS</td>
+			<td onclick=loadImage('','1')></td>
+      <td onclick=loadImage('','')></td>
+			<td onclick=loadImage('','')></td>
+			<td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','')></td>
+		</tr>
+    <tr>
+      <td onclick=loadImage('3W_BU_15SBREG','1')>15 SB REG</td>
+      <td onclick=loadImage('3W_SBvsBU_OS_NASH','1')>vsBTN NASH</td>
+      <td bgcolor="#F781F3">BTN LIMP + BB REG</td>
+      <td onclick=loadImage('3W_BBvsBU_x3_20-25BB','1')>3x 20-25</td>
+      <td bgcolor="#FF8000">BTN LIMP + SB REG</td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','1')></td>
+      <td onclick=loadImage('3W_BBvsSB_MR_x3_20BBvs8','')>x3 20+ vs 8%</td>
+      <td onclick=loadImage('','')></td>
+    </tr>
+    <tr>
+      <td onclick=loadImage('3W_BU_CSQZ2F','1')>CALL SQZ vs 2 FISH</td>
+      <td onclick=loadImage('','1')></td>
+      <td onclick=loadImage('3W_BBvsBU_L_BBR_25BB','1')>25</td>
+      <td onclick=loadImage('3W_BBvsBU_OS','1')>vs BTN OS</td>
+      <td onclick=loadImage('3W_BBvsBU_L_SBR_25BB','')>25</td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('3W_BBvsSB_MR_x3_20BBvs20','1')>x3 20+ vs 20%</td>
+      <td onclick=loadImage('','')></td>
+    </tr>
+    <tr>
+      <td onclick=loadImage('3W_BU_CSQZBBR','1')>CALL SQZ BB REG</td>
+      <td onclick=loadImage('','1')></td>
+      <td onclick=loadImage('3W_BBvsBU_L_BBR_15BB','1')>15</td>
+      <td onclick=loadImage('3W_BBvsBU_OS_SBC','1')>vs BTN OS + SB CALL</td>
+      <td onclick=loadImage('3W_BBvsBU_L_SBR_15BB','')>15</td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('3W_BBvsSB_MR_x3_15-20BB','')>x3 15-20</td>
+      <td onclick=loadImage('','')></td>
+    </tr>
+    <tr>
+      <td onclick=loadImage('3W_BU_NASHPUSH','1')>NASH PUSH</td>
+      <td onclick=loadImage('','1')></td>
+      <td onclick=loadImage('3W_BBvsBU_L_BBR_10BB','1')>10</td>
+      <td onclick=loadImage('3W_BBvsBU_OS_NASH','1')>vs BTN NASH</td>
+      <td onclick=loadImage('','1')></td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('','')></td>
+      <td onclick=loadImage('3W_BBvsSB_OS','1')>vs SB OS</td>
+      <td onclick=loadImage('','')></td>
+    </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="hu">
+        <h1>HU</h1>
+        <table border="1">
+            <thead>
+            <tr>
+                <th bgcolor="#58FA58">SB</th>
+                <th bgcolor="#FF8000">BB vs SB<br>MR</th>
+                <th bgcolor="#FF8000">BB vs SB<br>Limp</th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td onclick=loadImage('HU_SBvsBB_18BB','1')>18</td>
+                    <td onclick=loadImage('HU_BBvsSB_MR_18BB','2')>18</td>
+                    <td onclick=loadImage('HU_BBvsSB_L_18BB','2')>18</td>
+                </tr>
+                <tr>
+                    <td onclick=loadImage('HU_SBvsBB_14-18BB','1')>14-18</td>
+                    <td onclick=loadImage('HU_BBvsSB_MR_14-18BB','2')>14-18</td>
+                    <td onclick=loadImage('HU_BBvsSB_L_14-18BB','2')>14-18</td>
+                </tr>
+                <tr>
+                    <td onclick=loadImage('HU_SBvsBB_11-14BB','1')>11-14</td>
+                    <td onclick=loadImage('HU_BBvsSB_MR_11-14BB','2')>11-14</td>
+                    <td onclick=loadImage('HU_BBvsSB_L_11-14BB','2')>11-14</td>
+	            	</tr>
+                <tr>
+                    <td onclick=loadImage('HU_SBvsBB_8-11BB','1')>8-11</td>
+                    <td onclick=loadImage('HU_BBvsSB_MR_8-11BB','2')>8-11</td>
+		                <td onclick=loadImage('HU_BBvsSB_L_8-11BB','2')>8-11</td>
+                </tr>
+                <tr>
+                    <td onclick=loadImage('HU_SBvsBB_6-8BB','1')>6-8</td>
+		                <td onclick=loadImage('HU_BBvsSB_MR_6-8BB','1')>6-8</td>
+		                <td onclick=loadImage('HU_BBvsSB_L_6-8BB','2')>6-8</td>
+                </tr>
+                <tr>
+                    <td onclick=loadImage('HU_SBvsBB_NASHPUSH','1')>NASH PUSH</td>
+		                <td onclick=loadImage('HU_BBvsSB_OS','1')>vs SB OS</td>
+		                <td onclick=loadImage('','1')></td>
+                </tr>
+                <tr>
+                    <td onclick=loadImage('','1')></td>
+		                <td onclick=loadImage('HU_BBvsSB_NASHCALL','1')>NASH CALL</td>
+		                <td onclick=loadImage('','1')></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Contenedor de imágenes -->
+    <div id="image">
+        <!-- Imágenes 3H SQZ -->
+		<img id="inashpush" src="nashpush.jpg" alt="" />
+		<img id="inashcall" src="nashcall.jpg" alt="" />
+
+
+<!Imagenes del 3H SQZ>
+
+        		<img id="i3W_BBvs2_SQZ_18BB" src="./Diplomado/3H/SQZ/18+.png" alt="" />
+        		<img id="i3W_BBvs2_SQZ_14-18BB" src="./Diplomado/3H/SQZ/14-18.png" alt="" />
+        		<img id="i3W_BBvs2_SQZ_11-14BB" src="./Diplomado/3H/SQZ/11-14.png" alt="" />
+        		<img id="i3W_BBvs2_SQZ_8-11BB" src="./Diplomado/3H/SQZ/8-11.png" alt="" />
+
+<!Imagenes del 3H SBvBU L>
+
+    		<img id="i3W_SBvsBU_L_18BB" src="./Diplomado/3H/SBvsBTN LIMP/Normal/18+.png" alt="" />
+    		<img id="i3W_SBvsBU_L_14-18BB" src="./Diplomado/3H/SBvsBTN LIMP/Normal/14-18.png" alt="" />
+    		<img id="i3W_SBvsBU_L_11-14BB" src="./Diplomado/3H/SBvsBTN LIMP/Normal/11-14.png" alt="" />
+    		<img id="i3W_SBvsBU_L_8-11BB" src="./Diplomado/3H/SBvsBTN LIMP/Normal/8-11.png" alt="" />
+    		<img id="i3W_SBvsBU_L_6-8BB" src="./Diplomado/3H/SBvsBTN LIMP/Normal/6-8.png" alt="" />
+    		<img id="i3W_BBvsBU_L_BBR_25BB" src="./Diplomado/3H/SBvsBTN LIMP/BTN LIMP + BB REG/25.png" alt="" />
+        <img id="i3W_BBvsBU_L_BBR_15BB" src="./Diplomado/3H/SBvsBTN LIMP/BTN LIMP + BB REG/15.png" alt="" />
+        <img id="i3W_BBvsBU_L_BBR_10BB" src="./Diplomado/3H/SBvsBTN LIMP/BTN LIMP + BB REG/10.png" alt="" />
+
+<!Imagenes del 3H SBvBU MR>
+
+        		<img id="i3W_SBvsBU_MR_18BB" src="./Diplomado/3H/SBvsBTN MR/18+.png" alt="" />
+        		<img id="i3W_SBvsBU_MR_14-18BB" src="./Diplomado/3H/SBvsBTN MR/14-18.png" alt="" />
+        		<img id="i3W_SBvsBU_MR_11-14BB" src="./Diplomado/3H/SBvsBTN MR/11-14.png" alt="" />
+        		<img id="i3W_SBvsBU_MR_8-11BB" src="./Diplomado/3H/SBvsBTN MR/8-11.png" alt="" />
+        		<img id="i3W_SBvsBU_MR_6-8BB" src="./Diplomado/3H/SBvsBTN MR/6-8.png" alt="" />
+            <img id="i3W_SBvsBU_OS" src="./Diplomado/3H/SBvsBTN MR/vs BTN OS.png" alt="" />
+        		<img id="i3W_SBvsBU_OS_NASH" src="./Diplomado/3H/BBvsBTN MR/vs BTN NASH.png" alt="" />
+
+<!Imagenes del 3H BBvBU MR>
+
+    		<img id="i3W_BBvsBU_MR_18BB" src="./Diplomado/3H/BBvsBTN MR/18+.png" alt="" />
+    		<img id="i3W_BBvsBU_MR_14-18BB" src="./Diplomado/3H/BBvsBTN MR/14-18.png" alt="" />
+    		<img id="i3W_BBvsBU_MR_11-14BB" src="./Diplomado/3H/BBvsBTN MR/11-14.png" alt="" />
+    		<img id="i3W_BBvsBU_MR_8-11BB" src="./Diplomado/3H/BBvsBTN MR/8-11.png" alt="" />
+    		<img id="i3W_BBvsBU_MR_6-8BB" src="./Diplomado/3H/BBvsBTN MR/6-8.png" alt="" />
+        <img id="i3W_BBvsBU_OS" src="./Diplomado/3H/BBvsBTN MR/vs BTN OS.png" alt="" />
+    		<img id="i3W_BBvsBU_OS_NASH" src="./Diplomado/3H/BBvsBTN MR/vs BTN NASH.png" alt="" />
+        <img id="i3W_BBvsBU_OS_SBC" src="./Diplomado/3H/BBvsBTN MR/vs BTN OS + SB CALL.png" alt="" />
+        <img id="i3W_BBvsBU_x3_20-25BB" src="./Diplomado/3H/BBvsBTN MR/x3 20-25.png" alt="" />
+<!Imagenes del 3H BBvBU L>
+
+		<img id="i3W_BBvsBU_L_18BB" src="./Diplomado/3H/BBvsBTN LIMP/Normal/18+.png" alt="" />
+		<img id="i3W_BBvsBU_L_14-18BB" src="./Diplomado/3H/BBvsBTN LIMP/Normal/14-18.png" alt="" />
+		<img id="i3W_BBvsBU_L_11-14BB" src="./Diplomado/3H/BBvsBTN LIMP/Normal/11-14.png" alt="" />
+		<img id="i3W_BBvsBU_L_8-11BB" src="./Diplomado/3H/BBvsBTN LIMP/Normal/8-11.png" alt="" />
+		<img id="i3W_BBvsBU_L_6-8BB" src="./Diplomado/3H/BBvsBTN LIMP/Normal/6-8.png" alt="" />
+		<img id="i3W_BBvsBU_L_SBR_25BB" src="./Diplomado/3H/BBvsBTN LIMP/BTN LIMP + SB REG/25.png" alt="" />
+    <img id="i3W_BBvsBU_L_SBR_15BB" src="./Diplomado/3H/BBvsBTN LIMP/BTN LIMP + SB REG/15.png" alt="" />
+
+<!Imagenes del 3H BU>
+    <img id="i3W_BU_6-8BB" src="./Diplomado/3H/BTN/6-8.png" alt="" onerror="console.log('Error cargando:', this.src)"/>
+    <img id="i3W_BU_8-11BB" src="./Diplomado/3H/BTN/8-11.png" alt="" />
+		<img id="i3W_BU_11-14BB" src="./Diplomado/3H/BTN/11-14.png" alt="" />
+		<img id="i3W_BU_14-18BB" src="./Diplomado/3H/BTN/14-18.png" alt="" />
+		<img id="i3W_BU_18BB" src="./Diplomado/3H/BTN/18+.png" alt="" />
+    <img id="i3W_BU_25SBREG" src="./Diplomado/3H/BTN/25 SB REG.png" alt="" />
+    <img id="i3W_BU_15SBREG" src="./Diplomado/3H/BTN/15 SB REG.png" alt="" />
+    <img id="i3W_BU_CSQZ2F" src="./Diplomado/3H/BTN/CALL SQZ 2 FISH.png" alt="" />
+    <img id="i3W_BU_CSQZBBR" src="./Diplomado/3H/BTN/CALL SQZ BB REG.png" alt="" />
+    <img id="i3W_BU_NASHPUSH" src="./Diplomado/3H/BTN/NASH PUSH.png" alt="" />
+<!Imagenes del 3H SBvBB>
+
+            		<img id="i3W_SBvsBB_18BB" src="./Diplomado/3H/SB 3H/18+.png" alt="" />
+            		<img id="i3W_SBvsBB_14-18BB" src="./Diplomado/3H/SB 3H/14-18.png" alt="" />
+            		<img id="i3W_SBvsBB_11-14BB" src="./Diplomado/3H/SB 3H/11-14.png" alt="" />
+            		<img id="i3W_SBvsBB_8-11BB" src="./Diplomado/3H/SB 3H/8-11.png" alt="" />
+            		<img id="i3W_SBvsBB_6-8BB" src="./Diplomado/3H/SB 3H/6-8.png" alt="" />
+<!Imagenes del 3H BBvSB LIMP>
+
+                            		<img id="i3W_BBvsSB_L_18BB" src="./Diplomado/3H/BBvsSB LIMP/18+.png" alt="" />
+                            		<img id="i3W_BBvsSB_L_14-18BB" src="./Diplomado/3H/BBvsSB LIMP/14-18.png" alt="" />
+                            		<img id="i3W_BBvsSB_L_11-14BB" src="./Diplomado/3H/BBvsSB LIMP/11-14.png" alt="" />
+                            		<img id="i3W_BBvsSB_L_8-11BB" src="./Diplomado/3H/BBvsSB LIMP/8-11.png" alt="" />
+                            		<img id="i3W_BBvsSB_L_6-8BB" src="./Diplomado/3H/BBvsSB LIMP/6-8.png" alt="" />
+<!Imagenes del 3H BBvSB MR>
+
+                  <img id="i3W_BBvsSB_MR_18BB" src="./Diplomado/3H/BBvsSB OR/18.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_14-18BB" src="./Diplomado/3H/BBvsSB OR/14-18.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_11-14BB" src="./Diplomado/3H/BBvsSB OR/11-14.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_8-11BB" src="./Diplomado/3H/BBvsSB OR/8-11.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_6-8BB" src="./Diplomado/3H/BBvsSB OR/6-8.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_x3_20BBvs8" src="./Diplomado/3H/BBvsSB OR/x3 20BBs + vs 8%.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_x3_20BBvs20" src="./Diplomado/3H/BBvsSB OR/x3 20BBs + vs 20%.png" alt="" />
+                  <img id="i3W_BBvsSB_MR_x3_15-20BB" src="./Diplomado/3H/BBvsSB OR/x3 15BBs.png" alt="" />
+                  <img id="i3W_BBvsSB_OS" src="./Diplomado/3H/BBvsSB OR/vs SB OS.png" alt="" />
+<!Imagenes del HU SBvBB>
+
+                  <img id="iHU_SBvsBB_18BB" src="./Diplomado/HU/SB HU/18+.png" alt="" />
+                  <img id="iHU_SBvsBB_14-18BB" src="./Diplomado/HU/SB HU/14-18.png" alt="" />
+                  <img id="iHU_SBvsBB_11-14BB" src="./Diplomado/HU/SB HU/11-14.png" alt="" />
+                  <img id="iHU_SBvsBB_8-11BB" src="./Diplomado/HU/SB HU/8-11.png" alt="" />
+                  <img id="iHU_SBvsBB_6-8BB" src="./Diplomado/HU/SB HU/6-8.png" alt="" />
+                  <img id="iHU_SBvsBB_NASHPUSH" src="./Diplomado/HU/SB HU/NASH PUSH.jpg" alt="" />
+<!Imagenes del 3H BBvSB MR>
+
+                  <img id="iHU_BBvsSB_MR_18BB" src="./Diplomado/HU/BBvsSB MR/18+.png" alt="" />
+                  <img id="iHU_BBvsSB_MR_14-18BB" src="./Diplomado/HU/BBvsSB MR/14-18.png" alt="" />
+                  <img id="iHU_BBvsSB_MR_11-14BB" src="./Diplomado/HU/BBvsSB MR/11-14.png" alt="" />
+                  <img id="iHU_BBvsSB_MR_8-11BB" src="./Diplomado/HU/BBvsSB MR/8-11.png" alt="" />
+                  <img id="iHU_BBvsSB_MR_6-8BB" src="./Diplomado/HU/BBvsSB MR/6-8.png" alt="" />
+                  <img id="iHU_BBvsSB_OS" src="./Diplomado/HU/BBvsSB MR/vs SB OS.png" alt="" />
+                  <img id="iHU_BBvsSB_NASHCALL" src="./Diplomado/HU/BBvsSB MR/NASH CALL.jpg" alt="" />
+<!Imagenes del 3H BBvSB LIMP>
+
+              		<img id="iHU_BBvsSB_L_18BB" src="./Diplomado/HU/BBvsSB LIMP/18+.png" alt="" />
+              		<img id="iHU_BBvsSB_L_14-18BB" src="./Diplomado/HU/BBvsSB LIMP/14-18.png" alt="" />
+              		<img id="iHU_BBvsSB_L_11-14BB" src="./Diplomado/HU/BBvsSB LIMP/11-14.png" alt="" />
+              		<img id="iHU_BBvsSB_L_8-11BB" src="./Diplomado/HU/BBvsSB LIMP/8-11.png" alt="" />
+              		<img id="iHU_BBvsSB_L_6-8BB" src="./Diplomado/HU/BBvsSB LIMP/6-8.png" alt="" />
+        <!-- Asegúrate de que cada id coincida con el nombre usado en loadImage, precedido de 'i' -->
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Ocultar todas las imágenes al inicio
+        $('#image img').hide();
+    });
+
+    function loadImage(imgName, legend, element) {
+    // Ocultar todas las imágenes
+    $('#image img').hide();
+
+    if (imgName) {
+        // Mostrar la imagen cuyo id sea 'i' + imgName
+        var imgId = 'i' + imgName;
+        $('#' + imgId).show();
+        console.log('Mostrando imagen:', imgId); // Para depurar
+    } else {
+        console.log('Nombre de imagen vacío');
+    }
+
+    // Marcar la celda seleccionada
+    $('td').removeClass('selected');
+    $(element).addClass('selected');
+}
+
+    // Zoom
+    var currFFZoom = 1;
+    function plus() {
+        currFFZoom += 0.02;
+        $('body').css({
+            'transform': 'scale(' + currFFZoom + ')',
+            '-webkit-transform': 'scale(' + currFFZoom + ')'
+        });
+    }
+    function minus() {
+        currFFZoom -= 0.02;
+        $('body').css({
+            'transform': 'scale(' + currFFZoom + ')',
+            '-webkit-transform': 'scale(' + currFFZoom + ')'
+        });
+    }
+</script>
+</body>
+</html>
+
+
+
+
+
